@@ -39,6 +39,7 @@ document.getElementById("app").onload = async function(){
   check("Galicia: 1 cuota «06/18», sin compras sueltas ni USD ni plan", gal.cuotas.length === 1 && gal.cuotas[0].amount === 15000 && gal.cuotas[0].left === 13 && gal.cuotas[0].desc === "MERPAGO TIENDAUNO", JSON.stringify(gal.cuotas));
   check("Galicia: saldo, TNA en pesos y total consumos", gal.saldo === 100000 && gal.tna === 77.14 && gal.totalConsumos === 90000, gal.saldo + " " + gal.tna + " " + gal.totalConsumos);
   check("Galicia: vencimiento y cierre de las seis fechas", gal.venc && gal.venc.getUTCDate() === 13 && gal.cierre.getUTCDate() === 5, gal.venc + " " + gal.cierre);
+  check("detalle: la compra en un pago, sin la cuota ni la de USD", gal.otros.length === 1 && gal.otros[0].desc === "PAYU*AR*SUPERMERCADO" && gal.otros[0].amount === 5000, JSON.stringify(gal.otros));
   // 2b) Montos como se escriben en Argentina
   [["200.000", 200000], ["1.500.000", 1500000], ["1.500.000,50", 1500000.5], ["$ 124.596", 124596], ["66,67", 66.67], ["95.5", 95.5], ["120", 120], ["1,250.00", 1250], ["abc", 0], ["", 0]]
     .forEach(([s, v]) => check(`monto «${s}» = ${v}`, w.num(s) === v, w.num(s)));
