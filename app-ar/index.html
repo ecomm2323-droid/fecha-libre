@@ -880,6 +880,9 @@ function settings(){
     <h3>Ayuda</h3>
     <button class="btn alt" data-action="glosario" data-back="1">Palabras de tu resumen (glosario)</button>
     <button class="btn alt" data-action="install-help" data-back="1">Cómo agregar la app al inicio del celular</button>
+    <h3>La app</h3>
+    <p class="muted" style="margin:0 0 8px">Si ya la subimos y no ves lo nuevo, tocá acá. No pierdas el sueño: tus datos se quedan.</p>
+    <button class="btn alt" data-action="refresh">Actualizar la app</button>
     <h3>Borrar</h3>
     <button class="btn danger" data-action="wipe">Borrar todos mis datos</button>
     <button class="btn ghost" data-action="close">Cerrar</button>`);
@@ -1208,6 +1211,7 @@ function run(action, t){
     case "focus-budget": focusBudget(); break;
     case "go-guiones": goGuiones(); break;
     case "next-step": { dlg.close(); tab = "inicio"; const P = plan(); if (P.status === "presupuesto" && !S.budget) focusBudget(); else { render(); window.scrollTo(0, 0); } break; }
+    case "refresh": location.replace(location.pathname + "?v=" + Date.now()); break; // URL nueva: salta la copia vieja que guarda el celu
     case "demo": demo(); break;
     case "mark-month": markMonth(); break;
     case "undo-month": undoMonth(); break;

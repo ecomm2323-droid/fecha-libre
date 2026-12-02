@@ -28,6 +28,8 @@
 
 	root * .
 
+	# el HTML se revalida siempre: una actualización llega en la próxima apertura
+	header Cache-Control "no-cache"
 	@vendor path */vendor/*
 	header @vendor Cache-Control "public, max-age=86400"
 
